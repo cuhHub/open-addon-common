@@ -171,8 +171,14 @@ function Addon.Classes.Streamable:StreamOut()
 
     Addon.Logger:Info("Streamable: %s - stream out", self:GetID())
 
+    local entity = self:GetStreamableEntity()
+
+    if self:GetStreamSpawningType() == Addon.Enums.StreamSpawningType.UseLastPosition then
+        self:UpdateLastPosition(entity:GetPosition())
+    end
+
     self.StreamedIn = false
-    self:GetStreamableEntity():Despawn()
+    entity:Despawn()
 
     self.StreamOutCloset:Cleanup()
 
