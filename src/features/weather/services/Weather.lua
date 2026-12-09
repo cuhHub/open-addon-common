@@ -109,7 +109,8 @@ end
 ]]
 function Addon.Weather:UpdateWeather()
     local context = Addon.Classes.WeatherHandlerContext:New(
-        Noir.Services.TaskService.Ticks
+        Noir.Services.TaskService.Ticks,
+        server.getSeasonalEvent()
     )
 
     local now = Noir.Services.TaskService:GetTimeSeconds()
@@ -353,28 +354,17 @@ end
 ---@return WeatherPreset
 function Addon.Weather:GetRandomWeatherPresetOfType(presetType)
     local presets = self:GetWeatherPresetsOfType(presetType)
-    local totalWeight = 0
 
-    for _, preset in pairs(presets) do
-        totalWeight = totalWeight + preset.Chance
+    ---@param preset WeatherPreset
+    local preset = Addon.Libs.Table:Pick(presets, function(preset)
+        return preset.Chance
+    end)
+
+    if not preset then
+        error("Addon.Weather:GetRandomWeatherPresetOfType()", "No weather presets of type %s found", presetType)
     end
 
-    if totalWeight <= 0 then
-        error("Weather:GetRandomWeatherPresetOfType()", "No weather presets of type %s could be found.", presetType)
-    end
-
-    local roll = math.random() * totalWeight
-    local cumulative = 0
-
-    for _, preset in pairs(presets) do
-        cumulative = cumulative + preset.Chance
-
-        if roll <= cumulative then
-            return preset
-        end
-    end
-
-    return presets[#presets] -- fallback
+    return preset
 end
 
 --[[
@@ -439,7 +429,11 @@ function Addon.Weather:CreateDefaultPresets()
         0.2,
 
         function(context)
-            return 0.3
+            if context.SeasonalEvent == 2 then
+                return 0.05
+            else
+                return 0.3
+            end
         end
     )
 
@@ -449,7 +443,11 @@ function Addon.Weather:CreateDefaultPresets()
         0.1,
 
         function(context)
-            return 0.6
+            if context.SeasonalEvent == 2 then
+                return 0.08
+            else
+                return 0.6
+            end
         end
     )
 
@@ -459,7 +457,11 @@ function Addon.Weather:CreateDefaultPresets()
         0.1,
 
         function(context)
-            return 0.8
+            if context.SeasonalEvent == 2 then
+                return 0.16
+            else
+                return 0.8
+            end
         end
     )
 

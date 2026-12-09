@@ -26,16 +26,22 @@
     A class storing context for weather preset handlers.
 ]]
 ---@class WeatherHandlerContext: NoirClass
----@field New fun(self: WeatherHandlerContext, ticks: integer): WeatherHandlerContext
+---@field New fun(self: WeatherHandlerContext, ticks: integer, seasonalEvent: SWEventIDEnum): WeatherHandlerContext
 Addon.Classes.WeatherHandlerContext = Noir.Class("WeatherHandlerContext")
 
 --[[
     Initializes new `WeatherHandlerContext` instances.
 ]]
 ---@param ticks integer The amount of ticks that have passed
-function Addon.Classes.WeatherHandlerContext:Init(ticks)
+---@param seasonalEvent SWEventIDEnum The seasonal event
+function Addon.Classes.WeatherHandlerContext:Init(ticks, seasonalEvent)
     --[[
         The amount of ticks that have passed.
     ]]
     self.Ticks = ticks
+
+    --[[
+        The seasonal event.
+    ]]
+    self.SeasonalEvent = seasonalEvent
 end

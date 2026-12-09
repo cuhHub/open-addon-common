@@ -91,13 +91,4 @@ function Addon.Classes.WeatherPreset:GetValue(context)
     return self.Handler(context)
 end
 
---[[
-    Tests the chance of the preset, determining if it should be active.
-]]
----@return boolean
-function Addon.Classes.WeatherPreset:TestChance()
-    math.randomseed(Noir.Services.TaskService.Ticks)
-    return math.random() <= self.Chance
-end
-
 ---@alias WeatherPresetHandler fun(context: WeatherHandlerContext): number
