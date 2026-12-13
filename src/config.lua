@@ -152,6 +152,12 @@ Config.PhysicalInteractions.RetractButtonName = "Retract"
 Config.PhysicalInteractions.UpdateTickInterval = 1
 
 --[[
+    Effects related config.
+]]
+Config.Effects = {}
+Config.Effects.SoundEffectDuration = 0.5 -- seconds
+
+--[[
     Zoning related config.
 ]]
 Config.Zoning = {}

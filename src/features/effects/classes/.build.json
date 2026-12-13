@@ -1,7 +1,10 @@
 {
     "build_order" : [
         "Effect.lua",
-        "FlashEffect.lua"
+        "FlashEffect.lua",
+        "SoundEffect.lua",
+        "HornSoundEffect.lua",
+        "FoghornSoundEffect.lua"
     ],
     "ignore" : [],
     "import_web" : [],

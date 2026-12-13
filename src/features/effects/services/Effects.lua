@@ -45,3 +45,29 @@ function Addon.Effects:SpawnFlashEffect(position)
 
     return effect
 end
+
+--[[
+    Spawn a horn sound effect.
+]]
+---@param position SWMatrix The position to spawn the horn sound effect at
+---@param duration number|nil The duration to keep the sound effect alive for, in seconds
+---@return HornSoundEffect
+function Addon.Effects:SpawnHornSoundEffect(position, duration)
+    local effect = Addon.Classes.HornSoundEffect:New(position, duration)
+    effect:Start()
+
+    return effect
+end
+
+--[[
+    Spawn a foghorn sound effect.
+]]
+---@param position SWMatrix The position to spawn the foghorn sound effect at
+---@param duration number|nil The duration to keep the sound effect alive for, in seconds
+---@return FoghornSoundEffect
+function Addon.Effects:SpawnFoghornSoundEffect(position, duration)
+    local effect = Addon.Classes.FoghornSoundEffect:New(position, duration)
+    effect:Start()
+
+    return effect
+end
