@@ -43,7 +43,13 @@ Addon.Libs.Commands = Noir.Libraries:Create(
 ---@param lineSep string|nil The line separator to use, nil for default
 ---@param callback? fun(message: string): string
 ---@param pageArgIndex integer|nil The index of the page argument. Defaults to 1 if nil
-function Addon.Libs.Commands:HandlePaginateList(context, title, list, pageSize, lineSep, callback, pageArgIndex)
+---@param showCount boolean|nil Whether to show the number of total entries (defaults to true)
+function Addon.Libs.Commands:HandlePaginateList(
+        context, title, list,
+        pageSize, lineSep, callback,
+        pageArgIndex, showCount
+)
+    local shouldShowCount = showCount == nil or showCount == true
     local pages = Addon.Libs.Table:Paginate(list, pageSize)
 
     local index = pageArgIndex or 1
@@ -62,9 +68,9 @@ function Addon.Libs.Commands:HandlePaginateList(context, title, list, pageSize, 
 
     local page = pages[pageNumber] ---@type table<integer, string>
 
-    local content = ("%s (%d available) (Page %d/%d):\n%s\n\nUse '?%s (page)' to view other pages."):format(
+    local content = ("%s%s (Page %d/%d):\n%s\n\nUse '?%s (page)' to view other pages."):format(
         title,
-        #list,
+        shouldShowCount and (" (%d available)"):format(#list) or "",
         pageNumber,
         #pages,
         Addon.Libs.String:BulletList(page, "-", lineSep or "\n"),
